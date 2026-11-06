@@ -1,0 +1,15 @@
+services:
+  seventh-face:
+    build: .
+    platform: linux/amd64
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-31337}:31337"
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 128m
+    cpus: 1.0
